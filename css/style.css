@@ -173,8 +173,39 @@ body {
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
+/* Footer Headings: No dot before, clean underline below */
+.footer-heading::before,
+.footer-heading::after {
+  content: none !important;
+  display: none !important;
+}
+
+.footer-heading {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #E6B83A;
+}
+
 @media (min-width: 1024px) {
   .lg\:pl-28 {
     padding-left: 11rem;
   }
+}
+
+/* Data Driven Insights Hover / Click Popover */
+#burnt-area .group.popover-open .data-insights-popover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Smooth scale + fade for popover */
+.data-insights-popover {
+  transform: translateX(-50%) translateY(6px);
+}
+#burnt-area .group:hover .data-insights-popover,
+#burnt-area .group.popover-open .data-insights-popover,
+#burnt-area .group:focus-within .data-insights-popover {
+  transform: translateX(-50%) translateY(0);
 }

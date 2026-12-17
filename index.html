@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CREAMS0000 | Consortium for Research on Agroecosystem Monitoring and Modeling from Space</title>
+  <title>CREAMS | Consortium for Research on Agroecosystem Monitoring and Modeling from Space</title>
 
   <!-- Google Fonts: Inter (Sans) & Playfair Display / Lora (Serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,7 +56,7 @@
 
         <!-- Left: CREAMS Logo from Uploaded Image & Text -->
         <a href="#home" class="flex items-center gap-3 shrink-0 group">
-          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full p-0.5 shadow-lg ring-2 ring-[#E6B83A] bg-white/95 flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full p-0.5 shadow-lg ring-2 ring-[#E6B83A] bg-white/95 flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
             <img
               src="images/creams-logo.png"
               alt="CREAMS India Crop Map & Satellite Logo"
@@ -389,10 +389,33 @@
   <!-- 5. BURNT AREA ANALYTICS BANNER STRIP -->
   <section id="burnt-area" class="bg-white py-12 sm:py-14 px-4 sm:px-8 border-y border-gray-100 scroll-mt-28">
     <div class="max-w-5xl mx-auto text-center">
-      <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#1A8FE3] text-white shadow-md mb-4">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-        </svg>
+      <!-- Interactive Icon with Hover Card -->
+      <div class="relative inline-flex group mb-4">
+        <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#1A8FE3] text-white shadow-md cursor-pointer transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg group-hover:bg-[#1681cf] ring-0 group-hover:ring-4 group-hover:ring-[#1A8FE3]/25" tabindex="0" aria-describedby="data-insights-tooltip" role="button">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+        </div>
+
+        <!-- Hover Popover: Data Driven Insights -->
+        <div id="data-insights-tooltip" role="tooltip" class="data-insights-popover absolute left-1/2 -translate-x-1/2 bottom-full mb-3 w-[min(92vw,420px)] opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto transition-all duration-300 ease-out z-30">
+          <div class="relative rounded-xl overflow-hidden shadow-2xl border border-black/5">
+            <div class="bg-[#E6B83A] px-6 py-7 sm:px-8 sm:py-8 text-center">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-[#1a237e] text-white shadow-md mb-4">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M23 5.5V20c0 2.2-1.8 4-4 4h-7.3c-1.08 0-2.1-.43-2.85-1.19L1 14.83s1.26-1.23 1.3-1.25c.22-.19.49-.29.79-.29.28 0 .38.05.57.15.02 0 1.78 1.09 1.78 1.09V5.5c0-.83.67-1.5 1.5-1.5S8 4.67 8 5.5v6h1V3.5c0-.83.67-1.5 1.5-1.5S12 2.67 12 3.5V11h1V2.5c0-.83.67-1.5 1.5-1.5S16 1.67 16 2.5V11h1V5.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5z"/>
+                </svg>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-[#3d2b1f] tracking-tight mb-2">
+                Data Driven Insights
+              </h3>
+              <p class="text-sm sm:text-[15px] text-[#4a3728]/90 leading-relaxed max-w-sm mx-auto">
+                Explore state-by-state trends, delve into specific regions and gain a deeper understanding of local impacts.
+              </p>
+            </div>
+            <div class="absolute left-1/2 -translate-x-1/2 -bottom-2 w-4 h-4 bg-[#E6B83A] rotate-45 border-r border-b border-black/5"></div>
+          </div>
+        </div>
       </div>
       <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-[#142018] tracking-tight mb-3">
         From Ashes to Insights: Unearthing Agricultural Potential through Burnt Area Analytics
@@ -592,12 +615,7 @@
           <div id="partner-track" class="partner-marquee-track flex items-center gap-6">
             <!-- SET 1 -->
             <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('ICAR-IARI', 'Indian Agricultural Research Institute (Pusa Institute), New Delhi — the premier national institute for agricultural research, education, and extension.')">
-              <svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0">
-                <circle cx="32" cy="32" r="30" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
-                <circle cx="32" cy="32" r="22" fill="#1e3a8a"/>
-                <path d="M32 14 L41 32 L32 50 L23 32 Z" fill="#f97316"/>
-                <circle cx="32" cy="32" r="6" fill="#FFC627"/>
-              </svg>
+              <img src="images/iari.webp" alt="IARI Logo" class="w-12 h-12 object-contain shrink-0" />
               <div class="leading-tight">
                 <div class="text-sm font-extrabold text-[#1e3a8a]">ICAR-IARI</div>
                 <div class="text-[10px] font-medium text-gray-500">New Delhi</div>
@@ -605,24 +623,15 @@
             </div>
 
             <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('ICAR', 'Indian Council of Agricultural Research — autonomous body coordinating agricultural education and research across India.')">
-              <svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0">
-                <circle cx="32" cy="32" r="30" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
-                <path d="M32 12 C28 20,28 36,32 50 C36 36,36 20,32 12Z" fill="#15803d"/>
-                <path d="M32 22 L21 17 M32 28 L20 24 M32 34 L22 32 M32 22 L43 17 M32 28 L44 24 M32 34 L42 32" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
-              </svg>
+              <img src="images/icar.webp" alt="ICAR Logo" class="w-12 h-12 object-contain shrink-0" />
               <div class="leading-tight text-center">
                 <div class="text-[11px] font-bold text-[#15803d]">भाकृअनुप</div>
                 <div class="text-sm font-extrabold text-[#144B27] tracking-wide">ICAR</div>
               </div>
             </div>
 
-            <div class="partner-card bg-white border border-gray-200 rounded-xl px-6 flex items-center justify-center gap-1 shrink-0 cursor-pointer" onclick="openInfoModal('NAHEP', 'National Agricultural Higher Education Project — strengthening the national agricultural education system in India.')">
-              <span class="text-xl font-black tracking-tight text-[#f59e0b]">N</span>
-              <svg viewBox="0 0 28 28" class="w-6 h-6 -mx-0.5">
-                <path d="M14 2C8 8 4 14 4 20a10 10 0 0020 0c0-6-4-12-10-18z" fill="#15803d"/>
-                <path d="M14 8v14" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-              <span class="text-xl font-black tracking-tight text-[#f59e0b]">HEP</span>
+            <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('NAHEP', 'National Agricultural Higher Education Project — strengthening the national agricultural education system in India.')">
+              <img src="images/nahep.webp" alt="NAHEP Logo" class="h-10 w-auto object-contain shrink-0" />
             </div>
 
             <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('CREAMS', 'Consortium for Research on Agroecosystem Monitoring and Modeling from Space.')">
@@ -663,12 +672,7 @@
 
             <!-- SET 2 (Duplicate for seamless infinite marquee) -->
             <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('ICAR-IARI', 'Indian Agricultural Research Institute (Pusa Institute), New Delhi — the premier national institute for agricultural research, education, and extension.')">
-              <svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0">
-                <circle cx="32" cy="32" r="30" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
-                <circle cx="32" cy="32" r="22" fill="#1e3a8a"/>
-                <path d="M32 14 L41 32 L32 50 L23 32 Z" fill="#f97316"/>
-                <circle cx="32" cy="32" r="6" fill="#FFC627"/>
-              </svg>
+              <img src="images/iari.webp" alt="IARI Logo" class="w-12 h-12 object-contain shrink-0" />
               <div class="leading-tight">
                 <div class="text-sm font-extrabold text-[#1e3a8a]">ICAR-IARI</div>
                 <div class="text-[10px] font-medium text-gray-500">New Delhi</div>
@@ -676,24 +680,15 @@
             </div>
 
             <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('ICAR', 'Indian Council of Agricultural Research — autonomous body coordinating agricultural education and research across India.')">
-              <svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0">
-                <circle cx="32" cy="32" r="30" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
-                <path d="M32 12 C28 20,28 36,32 50 C36 36,36 20,32 12Z" fill="#15803d"/>
-                <path d="M32 22 L21 17 M32 28 L20 24 M32 34 L22 32 M32 22 L43 17 M32 28 L44 24 M32 34 L42 32" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
-              </svg>
+              <img src="images/icar.webp" alt="ICAR Logo" class="w-12 h-12 object-contain shrink-0" />
               <div class="leading-tight text-center">
                 <div class="text-[11px] font-bold text-[#15803d]">भाकृअनुप</div>
                 <div class="text-sm font-extrabold text-[#144B27] tracking-wide">ICAR</div>
               </div>
             </div>
 
-            <div class="partner-card bg-white border border-gray-200 rounded-xl px-6 flex items-center justify-center gap-1 shrink-0 cursor-pointer" onclick="openInfoModal('NAHEP', 'National Agricultural Higher Education Project — strengthening the national agricultural education system in India.')">
-              <span class="text-xl font-black tracking-tight text-[#f59e0b]">N</span>
-              <svg viewBox="0 0 28 28" class="w-6 h-6 -mx-0.5">
-                <path d="M14 2C8 8 4 14 4 20a10 10 0 0020 0c0-6-4-12-10-18z" fill="#15803d"/>
-                <path d="M14 8v14" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-              <span class="text-xl font-black tracking-tight text-[#f59e0b]">HEP</span>
+            <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('NAHEP', 'National Agricultural Higher Education Project — strengthening the national agricultural education system in India.')">
+              <img src="images/nahep.webp" alt="NAHEP Logo" class="h-10 w-auto object-contain shrink-0" />
             </div>
 
             <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('CREAMS', 'Consortium for Research on Agroecosystem Monitoring and Modeling from Space.')">
@@ -740,57 +735,56 @@
   <!-- 8. 4-COLUMN FOOTER (LOGO WITH ABOUT | RESOURCES | CONTACT | SOCIAL MEDIA LINKS WITH VISITOR COUNTER) -->
   <footer id="footer" class="relative bg-[#184228] text-white border-t-4 border-[#E6B83A] overflow-hidden scroll-mt-28">
 
-
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 pt-12 pb-10">
-      <!-- 4-Column Grid: 1. Logo + About | 2. Resources | 3. Contact | 4. Social Media Links + Total Visits -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 items-start text-left">
 
-        <!-- Column 1: Logo + About -->
+        <!-- Column 1: About -->
         <div>
-          <div class="flex items-center gap-3.5 mb-4">
-            <div class="w-16 h-16 rounded-full shadow-md flex items-center justify-center shrink-0 overflow-hidden bg-[#184228]">
-              <svg viewBox="0 0 100 100" class="w-full h-full">
-                <circle cx="50" cy="50" r="46" fill="#184228" stroke="#E6B83A" stroke-width="2.5"/>
-                <circle cx="50" cy="46" r="27" fill="#1e3a8a" stroke="#E6B83A" stroke-width="1.5"/>
-                <path d="M50 25 L60 46 L50 67 L40 46 Z" fill="#E6B83A"/>
-                <circle cx="50" cy="46" r="6.5" fill="#c81e1e"/>
-                <text x="50" y="85" text-anchor="middle" font-size="8.5" font-weight="bold" letter-spacing="0.5" fill="#E6B83A">ICAR-IARI</text>
-              </svg>
+          <h3 class="footer-heading text-base font-bold text-white uppercase tracking-wider mb-5">
+            About
+          </h3>
+
+          <div class="mb-4">
+            <div class="flex items-center gap-4 mb-4">
+              <img
+                src="images/icar-logo.png"
+                alt="ICAR Logo"
+                class="w-20 h-20 object-contain bg-white rounded-full p-1.5 shadow-md shrink-0"
+              />
+              <img
+                src="images/iari-logo.png"
+                alt="IARI Logo"
+                class="w-20 h-20 object-contain bg-white rounded-full p-1 shadow-md shrink-0"
+              />
             </div>
-            <h3 class="text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-amberCreams"></span>
-              About
-            </h3>
+            <p class="text-sm text-gray-200/90 leading-relaxed mb-3">
+              Consortium for Research on Agroecosystem Monitoring and Modeling from Space (CREAMS) at ICAR-IARI leverages satellite remote sensing, field validation, and agro-modeling across India.
+            </p>
+            <ul class="space-y-2 text-sm text-gray-200/95">
+              <li><a href="#mission" class="hover:text-amberCreams transition">Our Mission</a></li>
+              <li><a href="#experience" class="hover:text-amberCreams transition">Field Experiments &amp; Validation</a></li>
+              <li><a href="javascript:void(0)" onclick="openInfoModal('People', 'Meet our team of scientists, researchers, and engineers at ICAR-IARI, New Delhi.')" class="hover:text-amberCreams transition">Research Team &amp; People</a></li>
+            </ul>
           </div>
-          <p class="text-sm text-gray-200/90 leading-relaxed mb-4">
-            Consortium for Research on Agroecosystem Monitoring and Modeling from Space (CREAMS) at ICAR-IARI leverages satellite remote sensing, field validation, and agro-modeling across India.
-          </p>
-          <ul class="space-y-2 text-sm text-gray-200/95">
-            <li><a href="#mission" class="hover:text-amberCreams transition">Our Mission</a></li>
-            <li><a href="#experience" class="hover:text-amberCreams transition">Field Experiments &amp; Validation</a></li>
-            <li><a href="javascript:void(0)" onclick="openInfoModal('People', 'Meet our team of scientists, researchers, and engineers at ICAR-IARI, New Delhi.')" class="hover:text-amberCreams transition">Research Team &amp; People</a></li>
-          </ul>
         </div>
 
         <!-- Column 2: Resources -->
         <div>
-          <h3 class="text-base font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-amberCreams"></span>
+          <h3 class="footer-heading text-base font-bold text-white uppercase tracking-wider mb-5">
             Resources
           </h3>
-          <ul class="space-y-2.5 text-sm font-medium tracking-wide text-gray-200/95">
-            <li><a href="#satellite-products" class="hover:text-amberCreams transition">SATELLITE PRODUCTS</a></li>
-            <li><a href="#burnt-area" class="hover:text-amberCreams transition">BURNT AREA ANALYTICS</a></li>
-            <li><a href="javascript:void(0)" onclick="openInfoModal('Publications', 'Browse peer-reviewed research papers, technical bulletins, and annual reports from the Division of Agricultural Physics.')" class="hover:text-amberCreams transition">PUBLICATIONS</a></li>
-            <li><a href="javascript:void(0)" onclick="openInfoModal('Disclaimer', 'All satellite datasets and analytics are provided for research, agricultural monitoring, and policy support by ICAR-IARI.')" class="hover:text-amberCreams transition">DISCLAIMER</a></li>
-            <li><a href="javascript:void(0)" onclick="openInfoModal('Privacy Policy', 'CREAMS portal respects user privacy and does not collect personally identifiable information without consent.')" class="hover:text-amberCreams transition">PRIVACY POLICY</a></li>
+          <ul class="space-y-2.5 text-sm font-medium text-gray-200/95">
+            <li><a href="#satellite-products" class="hover:text-amberCreams transition">Satellite products</a></li>
+            <li><a href="#burnt-area" class="hover:text-amberCreams transition">Burnt area analytics</a></li>
+            <li><a href="javascript:void(0)" onclick="openInfoModal('Publications', 'Browse peer-reviewed research papers, technical bulletins, and annual reports from the Division of Agricultural Physics.')" class="hover:text-amberCreams transition">Publications</a></li>
+            <li><a href="javascript:void(0)" onclick="openInfoModal('Disclaimer', 'All satellite datasets and analytics are provided for research, agricultural monitoring, and policy support by ICAR-IARI.')" class="hover:text-amberCreams transition">Disclaimer</a></li>
+            <li><a href="javascript:void(0)" onclick="openInfoModal('Privacy Policy', 'CREAMS portal respects user privacy and does not collect personally identifiable information without consent.')" class="hover:text-amberCreams transition">Privacy policy</a></li>
           </ul>
         </div>
 
         <!-- Column 3: Contact -->
         <div>
-          <h3 class="text-base font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-amberCreams"></span>
+          <h3 class="footer-heading text-base font-bold text-white uppercase tracking-wider mb-5">
             Contact
           </h3>
           <div class="space-y-3 text-sm text-gray-200/90 leading-relaxed">
@@ -813,8 +807,7 @@
 
         <!-- Column 4: Social Media Links + Visitor Counter -->
         <div>
-          <h3 class="text-base font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-amberCreams"></span>
+          <h3 class="footer-heading text-base font-bold text-white uppercase tracking-wider mb-5">
             Social Media Links
           </h3>
           <p class="text-sm text-gray-200/90 leading-relaxed mb-4">
@@ -873,7 +866,6 @@
   </div>
 
   <!-- INTERACTIVE JAVASCRIPT -->
-  
   <script src="js/main.js"></script>
 
 </body>

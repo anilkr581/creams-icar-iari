@@ -125,3 +125,35 @@ if (partnerViewport && partnerPrev && partnerNext) {
     partnerViewport.scrollBy({ left: 240, behavior: 'smooth' });
   });
 }
+
+// --- 6. Data Driven Insights Icon Hover / Click Popover ---
+(function () {
+  const iconGroup = document.querySelector('#burnt-area .group');
+  if (!iconGroup) return;
+
+  const trigger = iconGroup.querySelector('[role="button"]');
+  const popover = document.getElementById('data-insights-tooltip');
+  if (!trigger || !popover) return;
+
+  // Toggle on click/tap (helps on touch devices where hover is unreliable)
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = iconGroup.classList.contains('popover-open');
+    // Close any other open state first
+    iconGroup.classList.toggle('popover-open', !isOpen);
+  });
+
+  // Close when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!iconGroup.contains(e.target)) {
+      iconGroup.classList.remove('popover-open');
+    }
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      iconGroup.classList.remove('popover-open');
+    }
+  });
+})();

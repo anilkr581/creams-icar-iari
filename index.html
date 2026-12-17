@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CREAMS | Consortium for Research on Agroecosystem Monitoring and Modeling from Space</title>
+
+  <!-- Google Fonts: Inter (Sans) & Playfair Display / Lora (Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            amberCreams: '#E6B83A',
+            amberBright: '#FFC627',
+            deepGreen: '#098011',
+            forestDark: '#16301D',
+            forestPanel: '#144B27',
+            footerGreen: '#184228',
+            sageBg: '#EEF3EB',
+            creamCard: '#F9F7F2',
+            burgundyHeading: '#5D1B24',
+            royalBlue: '#1A8FE3',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Lora', 'Playfair Display', 'Georgia', 'serif'],
+            display: ['Playfair Display', 'Lora', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+  <!-- FIXED TOP BAR: 1. TOP ANNOUNCEMENT BAR + 2. NAVIGATION MENU -->
+  <div id="fixed-top-bar" class="fixed-top-bar">
+    <!-- 1. TOP ANNOUNCEMENT BAR -->
+    <div id="top-announcement" class="w-full bg-[#E6B83A] text-[#111827] text-center py-2 px-4 text-xs sm:text-sm font-medium tracking-wide border-b border-black/10 relative z-50">
+      Consortium for Research on Agroecosystem Monitoring and Modeling from Space &nbsp;|&nbsp; ICAR - Indian Agricultural Research Institute, New Delhi
+    </div>
+
+    <!-- 2. GLASSMORPHIC NAVIGATION MENU -->
+    <header class="relative z-40 w-full">
+      <nav id="glass-navbar" class="glass-nav w-full px-4 sm:px-8 lg:px-12 py-3 flex items-center justify-between gap-4">
+
+        <!-- Left: CREAMS Logo from Uploaded Image & Text -->
+        <a href="#home" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full p-0.5 shadow-lg ring-2 ring-[#E6B83A] bg-white/95 flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
+            <img
+              src="images/creams-logo.png"
+              alt="CREAMS India Crop Map & Satellite Logo"
+              class="w-full h-full object-cover rounded-full"
+            />
+          </div>
+          <div class="leading-tight">
+            <div class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+              CR<span class="text-amberCreams">EAMS</span>
+            </div>
+            <div class="text-[10px] sm:text-[11px] text-gray-200/95 font-medium tracking-wide">
+              Division of Agricultural Physics &bull; ICAR-IARI
+            </div>
+          </div>
+        </a>
+
+        <!-- Center Menu Links (Desktop) -->
+        <ul class="hidden xl:flex items-center gap-6 text-[13.5px] font-medium text-white/95">
+          <li>
+            <a href="#home" class="text-amberCreams border-b-2 border-amberCreams pb-1 transition">Home</a>
+          </li>
+          <li class="relative nav-dropdown-wrapper">
+            <button type="button" class="flex items-center gap-1 hover:text-amberCreams transition py-2">
+              About Us
+              <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="nav-dropdown absolute left-0 top-full mt-1 w-48 bg-[#16301D]/95 backdrop-blur-md border border-white/15 rounded-xl shadow-xl py-2 text-xs">
+              <a href="#mission" class="block px-4 py-2 hover:bg-white/10 hover:text-amberCreams">Our Mission</a>
+              <a href="#experience" class="block px-4 py-2 hover:bg-white/10 hover:text-amberCreams">Field Experience</a>
+              <a href="#footer" class="block px-4 py-2 hover:bg-white/10 hover:text-amberCreams">People &amp; Lab</a>
+            </div>
+          </li>
+          <li>
+            <a href="javascript:void(0)" onclick="openInfoModal('CREAMS Geoportal', 'Launching the interactive ICAR-IARI Geoportal for real-time satellite imagery, crop acreage, and agro-advisory maps across India.')" class="flex items-center gap-1 hover:text-amberCreams transition">
+              Geoportal <span class="text-[11px] opacity-80">↗</span>
+            </a>
+          </li>
+          <li class="relative nav-dropdown-wrapper">
+            <button type="button" class="flex items-center gap-1 hover:text-amberCreams transition py-2">
+              Satellite Products
+              <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="nav-dropdown absolute left-0 top-full mt-1 w-52 bg-[#16301D]/95 backdrop-blur-md border border-white/15 rounded-xl shadow-xl py-2 text-xs">
+              <a href="#satellite-products" class="block px-4 py-2 hover:bg-white/10 hover:text-amberCreams">NDVI &amp; EVI Indices</a>
+              <a href="#satellite-products" class="block px-4 py-2 hover:bg-white/10 hover:text-amberCreams">Soil Moisture Datasets</a>
+              <a href="#satellite-products" class="block px-4 py-2 hover:bg-white/10 hover:text-amberCreams">Sentinel &amp; Landsat</a>
+            </div>
+          </li>
+          <li class="relative nav-dropdown-wrapper">
+            <button type="button" class="flex items-center gap-1 hover:text-amberCreams transition py-2">
+              Drought Monitoring
+              <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="nav-dropdown absolute left-0 top-full mt-1 w-48 bg-[#16301D]/95 backdrop-blur-md border border-white/15 rounded-xl shadow-xl py-2 text-xs">
+              <a href="#information" class="block px-4 py-2 hover:bg-white/10 hover:text-amberCreams">Agricultural Drought</a>
+              <a href="#information" class="block px-4 py-2 hover:bg-white/10 hover:text-amberCreams">Standardized Index</a>
+            </div>
+          </li>
+          <li class="relative nav-dropdown-wrapper">
+            <button type="button" class="flex items-center gap-1 hover:text-amberCreams transition py-2">
+              Crop Residue Burning
+              <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="nav-dropdown absolute left-0 top-full mt-1 w-52 bg-[#16301D]/95 backdrop-blur-md border border-white/15 rounded-xl shadow-xl py-2 text-xs">
+              <a href="#burnt-area" class="block px-4 py-2 hover:bg-white/10 hover:text-amberCreams">Burnt Area Analytics</a>
+              <a href="#information" class="block px-4 py-2 hover:bg-white/10 hover:text-amberCreams">Active Fire Alerts</a>
+            </div>
+          </li>
+          <li><a href="#information" class="hover:text-amberCreams transition">ZTmapper</a></li>
+          <li><a href="#footer" class="hover:text-amberCreams transition">Contact</a></li>
+        </ul>
+
+        <!-- Right Action Buttons -->
+        <div class="hidden sm:flex items-center gap-2.5 shrink-0">
+          <button onclick="openInfoModal('Explore Geoportal', 'Access high-resolution agro-ecological layers, NDVI time-series, and district-level crop advisories.')" class="bg-[#E6B83A] hover:bg-[#f0c54d] text-[#111827] font-bold text-xs px-4 py-2.5 rounded-lg shadow transition flex items-center gap-1.5 tracking-wide">
+            EXPLORE GEOPORTAL <span>↗</span>
+          </button>
+          <button onclick="openInfoModal('Dashboard & Analytics', 'Open the real-time CREAMS analytics dashboard for Punjab, Haryana, and Uttar Pradesh crop monitoring.')" class="bg-[#098011] hover:bg-[#0b9c15] text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow transition tracking-wide">
+            Dashboard &amp; Analytics
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="xl:hidden text-white p-2 rounded-lg hover:bg-white/10 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Dropdown Menu (100% Width) -->
+      <div id="mobile-menu" class="hidden xl:hidden w-full bg-[#16301D]/95 backdrop-blur-md border-b border-white/15 p-4 text-white space-y-2 shadow-2xl">
+        <a href="#home" class="block px-3 py-2 rounded-lg bg-white/10 text-amberCreams font-medium">Home</a>
+        <a href="#mission" class="block px-3 py-2 rounded-lg hover:bg-white/10">About Us / Our Mission</a>
+        <a href="#experience" class="block px-3 py-2 rounded-lg hover:bg-white/10">An Experience</a>
+        <a href="#burnt-area" class="block px-3 py-2 rounded-lg hover:bg-white/10">Crop Residue Burning</a>
+        <a href="#satellite-products" class="block px-3 py-2 rounded-lg hover:bg-white/10">Satellite Products</a>
+        <a href="#information" class="block px-3 py-2 rounded-lg hover:bg-white/10">Information &amp; Resources</a>
+        <a href="#footer" class="block px-3 py-2 rounded-lg hover:bg-white/10">Contact</a>
+        <div class="pt-2 flex flex-col gap-2 sm:hidden">
+          <button onclick="openInfoModal('Explore Geoportal', 'Launching the interactive ICAR-IARI Geoportal.')" class="w-full bg-[#E6B83A] text-[#111827] font-bold text-xs py-2.5 rounded-lg">EXPLORE GEOPORTAL ↗</button>
+          <button onclick="openInfoModal('Dashboard & Analytics', 'Opening CREAMS real-time analytics dashboard.')" class="w-full bg-[#098011] text-white font-semibold text-xs py-2.5 rounded-lg">Dashboard &amp; Analytics</button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- 3. HERO SECTION WITH INTERACTIVE SLIDER -->
+  <section id="home" class="relative w-full min-h-[710px] lg:min-h-[760px] flex flex-col justify-between overflow-hidden bg-[#1a3321]">
+
+    <!-- Background Slides -->
+    <div id="hero-slides-container" class="absolute inset-0 z-0">
+      <div class="hero-slide active">
+        <img
+          src="images/hero-paddy.jpg"
+          alt="Lush green paddy rice crop field under blue sky"
+          class="w-full h-full object-cover object-center"
+          onerror="this.src='https://placehold.co/1920x900/1b4332/ffffff?text=CREAMS+Agroecosystem+Field'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0e2415]/80 via-[#153520]/35 to-[#0b2336]/30"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/30"></div>
+      </div>
+      <div class="hero-slide">
+        <img
+          src="images/hero-harvest.jpg"
+          alt="Satellite monitored green crop rows across farmland"
+          class="w-full h-full object-cover object-center"
+          onerror="this.src='https://placehold.co/1920x900/144B27/ffffff?text=Crop+Health+Monitoring'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0e2415]/85 via-[#153520]/40 to-transparent"></div>
+      </div>
+      <div class="hero-slide">
+        <img
+          src="images/hero-crops.jpg"
+          alt="Golden agricultural fields monitored from space"
+          class="w-full h-full object-cover object-center"
+          onerror="this.src='https://placehold.co/1920x900/2d4a22/ffffff?text=Burnt+Area+Analytics'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0e2415]/85 via-[#153520]/45 to-transparent"></div>
+      </div>
+    </div>
+
+    <!-- Subtle Satellite Orbital Vector Lines & Meteorological Tower Overlay (SVG) -->
+    <svg class="absolute inset-0 w-full h-full z-[1] pointer-events-none opacity-65" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M580 -40 Q940 200 1480 120" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" stroke-dasharray="6 6"/>
+      <path d="M720 420 Q1050 160 1460 280" stroke="rgba(230,184,58,0.28)" stroke-width="1.1" stroke-dasharray="4 5"/>
+      <g class="sat-float" transform="translate(835, 118) rotate(-25) scale(0.75)">
+        <rect x="-12" y="-7" width="24" height="14" rx="2" stroke="rgba(255,255,255,0.75)" stroke-width="1.6" fill="rgba(255,255,255,0.12)"/>
+        <rect x="-38" y="-11" width="22" height="22" rx="1" stroke="rgba(255,255,255,0.7)" stroke-width="1.3" fill="rgba(160,215,255,0.15)"/>
+        <rect x="16" y="-11" width="22" height="22" rx="1" stroke="rgba(255,255,255,0.7)" stroke-width="1.3" fill="rgba(160,215,255,0.15)"/>
+        <line x1="-27" y1="-11" x2="-27" y2="11" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+        <line x1="27" y1="-11" x2="27" y2="11" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+        <circle cx="0" cy="14" r="3" fill="rgba(230,184,58,0.8)"/>
+      </g>
+      <g class="sat-float" transform="translate(1220, 175) rotate(20) scale(0.6)" style="animation-delay: 2s;">
+        <rect x="-12" y="-7" width="24" height="14" rx="2" stroke="rgba(255,255,255,0.7)" stroke-width="1.6" fill="rgba(255,255,255,0.12)"/>
+        <rect x="-38" y="-11" width="22" height="22" rx="1" stroke="rgba(255,255,255,0.65)" stroke-width="1.3" fill="rgba(160,215,255,0.12)"/>
+        <rect x="16" y="-11" width="22" height="22" rx="1" stroke="rgba(255,255,255,0.65)" stroke-width="1.3" fill="rgba(160,215,255,0.12)"/>
+      </g>
+      <g transform="translate(990, 140)" opacity="0.55">
+        <line x1="70" y1="0" x2="70" y2="480" stroke="#e5e7eb" stroke-width="2.5"/>
+        <line x1="40" y1="110" x2="100" y2="110" stroke="#e5e7eb" stroke-width="2"/>
+        <path d="M52 110 L35 480 M88 110 L105 480" stroke="#d1d5db" stroke-width="2.2"/>
+        <path d="M50 150 L90 190 M90 150 L50 190 M46 210 L94 260 M94 210 L46 260 M42 280 L98 340 M98 280 L42 340 M38 360 L102 430 M102 360 L38 430" stroke="#d1d5db" stroke-width="1.3"/>
+        <rect x="52" y="340" width="36" height="48" rx="2" fill="#e5e7eb" fill-opacity="0.7"/>
+        <circle cx="70" cy="40" r="4" fill="#E6B83A"/>
+        <circle cx="104" cy="110" r="5" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+      </g>
+    </svg>
+
+    <!-- HERO CONTENT CARD & SLIDER ARROWS -->
+    <div class="relative z-20 w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-14 my-auto pt-28 sm:pt-32 pb-12 flex items-center">
+      <div class="hero-card max-w-[560px] rounded-2xl p-7 sm:p-9 lg:p-10 text-white">
+        <div id="hero-eyebrow" class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-amberCreams mb-3">
+          ICAR-IARI &bull; EARTH OBSERVATION &amp; AGRO-MODELING
+        </div>
+        <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.16] tracking-tight mb-4">
+          From Pixels to Harvest:<br />
+          <span class="text-amberCreams">Revolutionizing Agriculture</span><br />
+          through <span class="text-amberCreams">Remote Sensing</span>
+        </h1>
+        <p id="hero-desc" class="text-sm sm:text-[15px] text-gray-200/95 leading-relaxed mb-7 max-w-md">
+          Unveiling Agricultural Insights: Explore Burnt Area Analytics, Crop Monitoring, and Satellite Data across India.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="openInfoModal('Explore Geoportal', 'Launching the interactive ICAR-IARI Geoportal with real-time satellite layers across India.')" class="bg-[#E6B83A] hover:bg-[#f1c44b] text-[#111827] font-bold text-sm px-5 py-2.5 rounded-lg shadow-lg transition flex items-center gap-1.5">
+            Explore Geoportal <span>↗</span>
+          </button>
+          <button onclick="openInfoModal('Crop Residue Burning Dashboard', 'Viewing real-time active fire counts and burnt area statistics for Northern India.')" class="bg-[#098011] hover:bg-[#0b9e15] text-white font-semibold text-sm px-5 py-2.5 rounded-lg shadow-lg transition">
+            Crop Residue Burning Dashboard
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider Left / Right Arrows -->
+    <button id="prev-slide" aria-label="Previous slide" class="hidden md:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/45 hover:bg-black/70 text-white border border-white/20 items-center justify-center transition backdrop-blur-sm">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <button id="next-slide" aria-label="Next slide" class="hidden md:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/45 hover:bg-black/70 text-white border border-white/20 items-center justify-center transition backdrop-blur-sm">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+    </button>
+
+    <!-- Bottom Slide Indicator Pill & News Ticker -->
+    <div class="relative z-20 w-full">
+      <div class="flex justify-center mb-4">
+        <div class="bg-[#16291c]/85 backdrop-blur-md border border-white/20 rounded-xl px-4 py-2 text-center shadow-lg">
+          <div class="flex items-center justify-center gap-2 mb-1">
+            <span id="slide-num" class="text-white text-xs font-bold tabular-nums">01</span>
+            <div class="flex items-center gap-1.5" id="slide-dots">
+              <button data-index="0" class="w-6 h-1.5 rounded-full bg-white transition-all"></button>
+              <button data-index="1" class="w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all"></button>
+              <button data-index="2" class="w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all"></button>
+            </div>
+          </div>
+          <div id="slide-label" class="text-[10px] text-gray-300 tracking-wide">Slide 01 of 03</div>
+        </div>
+      </div>
+
+      <!-- Bottom News Ticker Strip -->
+      <div class="w-full bg-[#131d16]/90 border-t border-white/15 backdrop-blur-sm py-2.5 px-4 overflow-hidden">
+        <div class="max-w-[1380px] mx-auto flex items-center gap-4">
+          <span class="shrink-0 bg-[#c81e1e] text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded">
+            NEWS &amp; UPDATES
+          </span>
+          <div class="overflow-hidden flex-1 relative">
+            <div class="ticker-track text-xs sm:text-[13px] text-gray-100 font-medium">
+              <div class="flex items-center gap-8 pr-8">
+                <span>CREAMS Monitoring Highlighted in Lok Sabha on Stubble Burning Reduction</span>
+                <span class="text-amberCreams">&bull;</span>
+                <span>Real-time Burnt Area Analytics released for Punjab and Haryana</span>
+                <span class="text-amberCreams">&bull;</span>
+                <span>New Satellite Product datasets updated daily</span>
+                <span class="text-amberCreams">&bull;</span>
+              </div>
+              <div class="flex items-center gap-8 pr-8">
+                <span>CREAMS Monitoring Highlighted in Lok Sabha on Stubble Burning Reduction</span>
+                <span class="text-amberCreams">&bull;</span>
+                <span>Real-time Burnt Area Analytics released for Punjab and Haryana</span>
+                <span class="text-amberCreams">&bull;</span>
+                <span>New Satellite Product datasets updated daily</span>
+                <span class="text-amberCreams">&bull;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. OUR MISSION SECTION -->
+  <section id="mission" class="bg-white py-16 sm:py-20 px-4 sm:px-8 scroll-mt-28">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#142018] mb-7">
+        Our Mission
+      </h2>
+      <p class="mission-dropcap text-left sm:text-center text-gray-700 text-base sm:text-lg leading-[1.85] max-w-3xl mx-auto">
+        The consortium on Agroecosystem Monitoring and Modeling from Space (CREAMS) focuses on agroecosystem monitoring and modeling across India using satellite data, remote sensing, and ground validation to empower agricultural decision-making.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. AN EXPERIENCE SECTION (100% Width) -->
+  <section id="experience" class="w-full bg-[#EEF3EB] py-16 sm:py-24 px-4 sm:px-8 lg:px-14 overflow-hidden scroll-mt-28">
+    <div class="w-full mx-auto">
+      <div class="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-0">
+
+        <!-- Left: Field Research Equipment Image -->
+        <div class="lg:col-span-6 relative z-10">
+          <div class="rounded-3xl overflow-hidden shadow-xl aspect-[4/5] sm:aspect-[5/4] lg:aspect-[16/11] bg-gray-200 border border-white/60">
+            <img
+              src="images/experience-field.jpg"
+              alt="Field experiments and agro-meteorological monitoring station"
+              class="w-full h-full object-cover hover:scale-105 transition duration-700"
+              onerror="this.src='https://placehold.co/800x800/335c3e/ffffff?text=Field+Validation+Station'"
+            />
+          </div>
+        </div>
+
+        <!-- Overlapping Circular Close-Up Crop Image -->
+        <div class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-[58%] -translate-y-1/2 z-30">
+          <div class="w-56 h-56 xl:w-64 xl:h-64 rounded-full p-1.5 bg-white shadow-2xl ring-2 ring-[#E6B83A]/85">
+            <img
+              src="images/experience-crop.jpg"
+              alt="Close-up of lush green rice crops"
+              class="w-full h-full object-cover rounded-full"
+              onerror="this.src='https://placehold.co/400x400/4c956c/ffffff?text=Crop+Detail'"
+            />
+          </div>
+        </div>
+
+        <!-- Right: Cream/Off-White Card -->
+        <div class="lg:col-span-6 relative z-20 lg:-ml-14">
+          <div class="bg-[#F9F7F2] rounded-3xl p-8 sm:p-10 lg:pl-[11rem] lg:pr-14 lg:py-12 shadow-[0_18px_45px_rgba(20,50,30,0.08)] border border-white">
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#5D1B24] mb-1.5">
+              An Experience
+            </h2>
+            <h3 class="text-sm sm:text-base font-bold text-[#5D1B24]/90 mb-4 tracking-wide">
+              Field Experiments &amp; Ground Validation
+            </h3>
+            <p class="text-gray-600 text-sm sm:text-[15px] leading-relaxed mb-6">
+              Extensive ground-truth observations and field experiments conducted across diverse agroclimatic zones to validate satellite sensors, monitor crop health, and calibrate predictive models.
+            </p>
+
+            <!-- Three Pill Badges with Icons -->
+            <div class="flex flex-wrap gap-2.5 mb-7">
+              <span class="inline-flex items-center gap-1.5 bg-[#eaf0e6] text-[#144B27] text-xs font-semibold px-3 py-1.5 rounded-full border border-[#d4e2cc]">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                Field Stations
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-[#eaf0e6] text-[#144B27] text-xs font-semibold px-3 py-1.5 rounded-full border border-[#d4e2cc]">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Ground Truth Data
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-[#eaf0e6] text-[#144B27] text-xs font-semibold px-3 py-1.5 rounded-full border border-[#d4e2cc]">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Real-Time Monitoring
+              </span>
+            </div>
+
+            <button onclick="openInfoModal('Field Experiments & Ground Validation', 'ICAR-IARI operates flux towers and ground-truth stations across India to calibrate MODIS, Sentinel-2, and Landsat satellite observations with precision agronomy data.')" class="inline-flex items-center gap-2 border border-gray-300 hover:border-[#144B27] hover:bg-[#144B27] hover:text-white text-gray-800 text-sm font-semibold px-5 py-2.5 rounded-xl transition duration-200">
+              Read More <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BURNT AREA ANALYTICS BANNER STRIP -->
+  <section id="burnt-area" class="bg-white py-12 sm:py-14 px-4 sm:px-8 border-y border-gray-100 scroll-mt-28">
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#1A8FE3] text-white shadow-md mb-4">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+        </svg>
+      </div>
+      <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-[#142018] tracking-tight mb-3">
+        From Ashes to Insights: Unearthing Agricultural Potential through Burnt Area Analytics
+      </h2>
+      <span class="inline-block bg-gray-100 text-gray-600 text-xs font-medium px-4 py-1.5 rounded-full border border-gray-200">
+        Real-time Stubble Burning Monitoring &amp; Insights
+      </span>
+    </div>
+  </section>
+
+  <!-- 6. SATELLITE PRODUCTS SECTION -->
+  <section id="satellite-products" class="bg-[#EEF3EB] py-16 sm:py-24 px-4 sm:px-8 lg:px-12 scroll-mt-28">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden shadow-2xl border border-white/70">
+
+        <!-- Left: Lush Crop Rows with Subtle Satellite Graphic & Floating Pill -->
+        <div class="lg:col-span-6 relative min-h-[300px] sm:min-h-[380px] bg-gray-800">
+          <img
+            src="images/satellite-rows.jpg"
+            alt="Lush green crop rows stretching toward the horizon"
+            class="w-full h-full object-cover"
+            onerror="this.src='https://placehold.co/900x700/1b4332/ffffff?text=Satellite+Crop+Rows'"
+          />
+          <svg class="absolute top-6 right-6 w-28 h-28 opacity-80 pointer-events-none" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="42" stroke="white" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+            <circle cx="60" cy="60" r="24" stroke="white" stroke-width="1" opacity="0.45"/>
+            <g transform="translate(60, 42) rotate(-25) scale(0.75)">
+              <rect x="-10" y="-6" width="20" height="12" rx="2" fill="white"/>
+              <rect x="-32" y="-10" width="18" height="20" rx="1" fill="white" fill-opacity="0.7"/>
+              <rect x="14" y="-10" width="18" height="20" rx="1" fill="white" fill-opacity="0.7"/>
+            </g>
+          </svg>
+          <div class="absolute bottom-5 right-5 bg-white/95 backdrop-blur-sm text-[#144B27] px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2.5 border border-gray-100">
+            <div class="w-8 h-8 rounded-full bg-[#e6f4ea] flex items-center justify-center text-[#098011]">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+            </div>
+            <div class="leading-tight">
+              <div class="text-xs font-bold">Crop Health</div>
+              <div class="text-[11px] text-gray-500 font-medium">Data</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Deep Forest Green Panel -->
+        <div class="lg:col-span-6 bg-gradient-to-br from-[#1b5e32] via-[#144B27] to-[#0f381d] text-white p-8 sm:p-12 flex flex-col justify-center">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mb-6 tracking-tight">
+            Satellite Products
+          </h2>
+          <ul class="space-y-3.5 text-sm sm:text-[15px] text-gray-100 mb-8">
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-amberCreams shrink-0"></span>
+              <span>Daily Vegetation Indices (NDVI, EVI)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-amberCreams shrink-0"></span>
+              <span>Soil Moisture &amp; Surface Temperature Datasets</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-amberCreams shrink-0"></span>
+              <span>Crop Phenology &amp; Acreage Mapping</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-amberCreams shrink-0"></span>
+              <span>High-Resolution Sentinel &amp; Landsat Analytics</span>
+            </li>
+          </ul>
+          <div>
+            <button onclick="openInfoModal('Explore Satellite Datasets', 'Download open-access NDVI, EVI, Soil Moisture, and Land Surface Temperature GeoTIFF/CSV products curated by ICAR-IARI.')" class="inline-flex items-center gap-2 bg-[#E6B83A] hover:bg-[#f0c650] text-[#111827] font-bold text-sm px-6 py-3 rounded-xl shadow-lg transition">
+              Explore Datasets <span>↗</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. INFORMATION & RESOURCES SECTION -->
+  <section id="information" class="bg-white py-16 sm:py-24 px-4 sm:px-8 lg:px-12 relative scroll-mt-28">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-center text-[#142018] mb-12">
+        Information &amp; Resources
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left: Three Interactive Accordion Bars -->
+        <div class="lg:col-span-7 space-y-4">
+
+          <!-- Accordion 1 -->
+          <div class="accordion-item active rounded-xl overflow-hidden shadow-sm border border-[#1A8FE3]/20">
+            <button type="button" class="accordion-trigger w-full bg-[#1A8FE3] hover:bg-[#1681cf] text-white px-5 py-4 flex items-center justify-between gap-4 text-left transition">
+              <div class="flex items-center gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <div class="font-bold text-sm sm:text-base">Satellite Services &amp; Data Products</div>
+                  <div class="text-[11px] sm:text-xs text-blue-100">Daily vegetation indices, soil moisture, and agro-meteorological products</div>
+                </div>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content bg-[#f4f9fe]">
+              <div class="p-5 text-sm text-gray-700 leading-relaxed">
+                Access daily updated remote sensing composites derived from MODIS, VIIRS, Sentinel-2, and Landsat-9. Products include 10-day NDVI/EVI anomalies, surface soil moisture maps, and evapotranspiration estimates across all Indian agro-ecological zones.
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion 2 -->
+          <div class="accordion-item rounded-xl overflow-hidden shadow-sm border border-[#1A8FE3]/20">
+            <button type="button" class="accordion-trigger w-full bg-[#1A8FE3] hover:bg-[#1681cf] text-white px-5 py-4 flex items-center justify-between gap-4 text-left transition">
+              <div class="flex items-center gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                <div>
+                  <div class="font-bold text-sm sm:text-base">Crop Health &amp; Agro-Advisory Monitoring</div>
+                  <div class="text-[11px] sm:text-xs text-blue-100">Real-time crop condition assessment and advisory services</div>
+                </div>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content bg-[#f4f9fe]">
+              <div class="p-5 text-sm text-gray-700 leading-relaxed">
+                District-level crop condition monitoring combining spectral vegetation indices with meteorological forecasts to deliver timely agro-advisory bulletins for wheat, rice, cotton, and pulse growers.
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion 3 -->
+          <div class="accordion-item rounded-xl overflow-hidden shadow-sm border border-[#1A8FE3]/20">
+            <button type="button" class="accordion-trigger w-full bg-[#1A8FE3] hover:bg-[#1681cf] text-white px-5 py-4 flex items-center justify-between gap-4 text-left transition">
+              <div class="flex items-center gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+                </div>
+                <div>
+                  <div class="font-bold text-sm sm:text-base">Burnt Area &amp; Crop Residue Analytics</div>
+                  <div class="text-[11px] sm:text-xs text-blue-100">Stubble burning detection, active fire monitoring, and analytics</div>
+                </div>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content bg-[#f4f9fe]">
+              <div class="p-5 text-sm text-gray-700 leading-relaxed">
+                Near-real-time active fire detection and cumulative burnt area mapping across Punjab, Haryana, Uttar Pradesh, and NCR using multi-sensor satellite data to support policy and mitigation efforts.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Large Circular Image of Corn/Maize Crops -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full p-2 bg-white shadow-xl ring-4 ring-[#E6B83A]/75 overflow-hidden">
+            <img
+              src="images/maize-crops.jpg"
+              alt="Thriving green corn and maize crops"
+              class="w-full h-full object-cover rounded-full hover:scale-105 transition duration-700"
+              onerror="this.src='https://placehold.co/500x500/2d6a4f/ffffff?text=Maize+Crops'"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Floating Vertical Feedback Tab -->
+    <button onclick="openInfoModal('Share Your Feedback', 'Thank you for visiting CREAMS (ICAR-IARI). Please share your suggestions regarding our satellite datasets, Geoportal, or agro-advisory services.')" class="feedback-tab hidden sm:flex fixed right-0 top-1/2 -translate-y-1/2 z-40 bg-white/95 hover:bg-[#144B27] hover:text-white text-gray-700 border border-gray-300 shadow-lg px-2 py-4 rounded-l-lg text-xs font-semibold tracking-wider transition">
+      Feedback
+    </button>
+  </section>
+
+  <!-- 7.5 PARTNER & AFFILIATIONS LOGO SLIDER (Directly Above Footer) -->
+  <section id="partners" class="bg-white border-t border-b border-[#e5e7eb] py-12 px-4 sm:px-8 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-[#098011] mb-1.5">
+          Partner Institutions
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#142018]">
+          Our Collaborators &amp; Affiliates
+        </h2>
+      </div>
+
+      <div class="relative partner-marquee-container">
+        <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-28 z-10" style="background: linear-gradient(to right, #ffffff 15%, transparent);"></div>
+        <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-28 z-10" style="background: linear-gradient(to left, #ffffff 15%, transparent);"></div>
+
+        <button id="partner-prev" aria-label="Previous partner logo" class="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#144B27] text-[#144B27] hover:text-white border border-gray-200 shadow-md flex items-center justify-center transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button id="partner-next" aria-label="Next partner logo" class="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#144B27] text-[#144B27] hover:text-white border border-gray-200 shadow-md flex items-center justify-center transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <div id="partner-viewport" class="overflow-x-auto py-3 px-6">
+          <div id="partner-track" class="partner-marquee-track flex items-center gap-6">
+            <!-- SET 1 -->
+            <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('ICAR-IARI', 'Indian Agricultural Research Institute (Pusa Institute), New Delhi — the premier national institute for agricultural research, education, and extension.')">
+              <svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0">
+                <circle cx="32" cy="32" r="30" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
+                <circle cx="32" cy="32" r="22" fill="#1e3a8a"/>
+                <path d="M32 14 L41 32 L32 50 L23 32 Z" fill="#f97316"/>
+                <circle cx="32" cy="32" r="6" fill="#FFC627"/>
+              </svg>
+              <div class="leading-tight">
+                <div class="text-sm font-extrabold text-[#1e3a8a]">ICAR-IARI</div>
+                <div class="text-[10px] font-medium text-gray-500">New Delhi</div>
+              </div>
+            </div>
+
+            <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('ICAR', 'Indian Council of Agricultural Research — autonomous body coordinating agricultural education and research across India.')">
+              <svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0">
+                <circle cx="32" cy="32" r="30" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+                <path d="M32 12 C28 20,28 36,32 50 C36 36,36 20,32 12Z" fill="#15803d"/>
+                <path d="M32 22 L21 17 M32 28 L20 24 M32 34 L22 32 M32 22 L43 17 M32 28 L44 24 M32 34 L42 32" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <div class="leading-tight text-center">
+                <div class="text-[11px] font-bold text-[#15803d]">भाकृअनुप</div>
+                <div class="text-sm font-extrabold text-[#144B27] tracking-wide">ICAR</div>
+              </div>
+            </div>
+
+            <div class="partner-card bg-white border border-gray-200 rounded-xl px-6 flex items-center justify-center gap-1 shrink-0 cursor-pointer" onclick="openInfoModal('NAHEP', 'National Agricultural Higher Education Project — strengthening the national agricultural education system in India.')">
+              <span class="text-xl font-black tracking-tight text-[#f59e0b]">N</span>
+              <svg viewBox="0 0 28 28" class="w-6 h-6 -mx-0.5">
+                <path d="M14 2C8 8 4 14 4 20a10 10 0 0020 0c0-6-4-12-10-18z" fill="#15803d"/>
+                <path d="M14 8v14" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span class="text-xl font-black tracking-tight text-[#f59e0b]">HEP</span>
+            </div>
+
+            <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('CREAMS', 'Consortium for Research on Agroecosystem Monitoring and Modeling from Space.')">
+              <svg viewBox="0 0 64 64" class="w-11 h-11 shrink-0">
+                <circle cx="32" cy="32" r="29" fill="#eef6ee" stroke="#E6B83A" stroke-width="2.5"/>
+                <path d="M28 14 C33 17,36 22,34 27 C37 29,42 28,44 33 C47 38,40 43,37 47 C34 52,32 54,30 56 C27 50,23 43,19 37 C17 32,14 28,17 24 C20 21,24 20,27 17Z" fill="#5D1B24"/>
+                <circle cx="32" cy="34" r="5" fill="#FFC627"/>
+              </svg>
+              <div class="leading-tight">
+                <div class="text-sm font-extrabold text-[#144B27]">CREAMS</div>
+                <div class="text-[10px] font-medium text-gray-500">ICAR-IARI</div>
+              </div>
+            </div>
+
+            <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('ISRO / NRSC', 'Indian Space Research Organisation & National Remote Sensing Centre — Earth Observation satellite data partner.')">
+              <svg viewBox="0 0 64 64" class="w-11 h-11 shrink-0">
+                <rect x="6" y="18" width="52" height="28" rx="6" fill="#0f4c81"/>
+                <path d="M16 40 L32 22 L48 40" stroke="#f97316" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="32" cy="22" r="4" fill="#FFC627"/>
+              </svg>
+              <div class="leading-tight">
+                <div class="text-sm font-extrabold text-[#0f4c81]">ISRO / NRSC</div>
+                <div class="text-[10px] font-medium text-gray-500">Earth Observation</div>
+              </div>
+            </div>
+
+            <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('Ministry of Agriculture & Farmers Welfare', 'Government of India — supporting national crop monitoring, residue management, and farmer welfare initiatives.')">
+              <svg viewBox="0 0 64 64" class="w-11 h-11 shrink-0">
+                <circle cx="32" cy="32" r="28" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+                <rect x="24" y="18" width="16" height="28" rx="3" fill="#b45309"/>
+                <circle cx="32" cy="28" r="5" fill="#fef3c7"/>
+              </svg>
+              <div class="leading-tight">
+                <div class="text-[11px] font-bold text-[#1f2937]">MoA &amp; FW</div>
+                <div class="text-[9.5px] font-medium text-gray-500">Govt. of India</div>
+              </div>
+            </div>
+
+            <!-- SET 2 (Duplicate for seamless infinite marquee) -->
+            <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('ICAR-IARI', 'Indian Agricultural Research Institute (Pusa Institute), New Delhi — the premier national institute for agricultural research, education, and extension.')">
+              <svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0">
+                <circle cx="32" cy="32" r="30" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
+                <circle cx="32" cy="32" r="22" fill="#1e3a8a"/>
+                <path d="M32 14 L41 32 L32 50 L23 32 Z" fill="#f97316"/>
+                <circle cx="32" cy="32" r="6" fill="#FFC627"/>
+              </svg>
+              <div class="leading-tight">
+                <div class="text-sm font-extrabold text-[#1e3a8a]">ICAR-IARI</div>
+                <div class="text-[10px] font-medium text-gray-500">New Delhi</div>
+              </div>
+            </div>
+
+            <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('ICAR', 'Indian Council of Agricultural Research — autonomous body coordinating agricultural education and research across India.')">
+              <svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0">
+                <circle cx="32" cy="32" r="30" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+                <path d="M32 12 C28 20,28 36,32 50 C36 36,36 20,32 12Z" fill="#15803d"/>
+                <path d="M32 22 L21 17 M32 28 L20 24 M32 34 L22 32 M32 22 L43 17 M32 28 L44 24 M32 34 L42 32" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <div class="leading-tight text-center">
+                <div class="text-[11px] font-bold text-[#15803d]">भाकृअनुप</div>
+                <div class="text-sm font-extrabold text-[#144B27] tracking-wide">ICAR</div>
+              </div>
+            </div>
+
+            <div class="partner-card bg-white border border-gray-200 rounded-xl px-6 flex items-center justify-center gap-1 shrink-0 cursor-pointer" onclick="openInfoModal('NAHEP', 'National Agricultural Higher Education Project — strengthening the national agricultural education system in India.')">
+              <span class="text-xl font-black tracking-tight text-[#f59e0b]">N</span>
+              <svg viewBox="0 0 28 28" class="w-6 h-6 -mx-0.5">
+                <path d="M14 2C8 8 4 14 4 20a10 10 0 0020 0c0-6-4-12-10-18z" fill="#15803d"/>
+                <path d="M14 8v14" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span class="text-xl font-black tracking-tight text-[#f59e0b]">HEP</span>
+            </div>
+
+            <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('CREAMS', 'Consortium for Research on Agroecosystem Monitoring and Modeling from Space.')">
+              <svg viewBox="0 0 64 64" class="w-11 h-11 shrink-0">
+                <circle cx="32" cy="32" r="29" fill="#eef6ee" stroke="#E6B83A" stroke-width="2.5"/>
+                <path d="M28 14 C33 17,36 22,34 27 C37 29,42 28,44 33 C47 38,40 43,37 47 C34 52,32 54,30 56 C27 50,23 43,19 37 C17 32,14 28,17 24 C20 21,24 20,27 17Z" fill="#5D1B24"/>
+                <circle cx="32" cy="34" r="5" fill="#FFC627"/>
+              </svg>
+              <div class="leading-tight">
+                <div class="text-sm font-extrabold text-[#144B27]">CREAMS</div>
+                <div class="text-[10px] font-medium text-gray-500">ICAR-IARI</div>
+              </div>
+            </div>
+
+            <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('ISRO / NRSC', 'Indian Space Research Organisation & National Remote Sensing Centre — Earth Observation satellite data partner.')">
+              <svg viewBox="0 0 64 64" class="w-11 h-11 shrink-0">
+                <rect x="6" y="18" width="52" height="28" rx="6" fill="#0f4c81"/>
+                <path d="M16 40 L32 22 L48 40" stroke="#f97316" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="32" cy="22" r="4" fill="#FFC627"/>
+              </svg>
+              <div class="leading-tight">
+                <div class="text-sm font-extrabold text-[#0f4c81]">ISRO / NRSC</div>
+                <div class="text-[10px] font-medium text-gray-500">Earth Observation</div>
+              </div>
+            </div>
+
+            <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('Ministry of Agriculture & Farmers Welfare', 'Government of India — supporting national crop monitoring, residue management, and farmer welfare initiatives.')">
+              <svg viewBox="0 0 64 64" class="w-11 h-11 shrink-0">
+                <circle cx="32" cy="32" r="28" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+                <rect x="24" y="18" width="16" height="28" rx="3" fill="#b45309"/>
+                <circle cx="32" cy="28" r="5" fill="#fef3c7"/>
+              </svg>
+              <div class="leading-tight">
+                <div class="text-[11px] font-bold text-[#1f2937]">MoA &amp; FW</div>
+                <div class="text-[9.5px] font-medium text-gray-500">Govt. of India</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 4-COLUMN FOOTER (LOGO WITH ABOUT | RESOURCES | CONTACT | SOCIAL MEDIA LINKS WITH VISITOR COUNTER) -->
+  <footer id="footer" class="relative bg-[#184228] text-white border-t-4 border-[#E6B83A] overflow-hidden scroll-mt-28">
+
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 pt-12 pb-10">
+      <!-- 4-Column Grid: 1. Logo + About | 2. Resources | 3. Contact | 4. Social Media Links + Total Visits -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 items-start text-left">
+
+        <!-- Column 1: Logo + About -->
+        <div>
+          <div class="flex items-center gap-3.5 mb-4">
+            <div class="w-16 h-16 rounded-full shadow-md flex items-center justify-center shrink-0 overflow-hidden bg-[#184228]">
+              <svg viewBox="0 0 100 100" class="w-full h-full">
+                <circle cx="50" cy="50" r="46" fill="#184228" stroke="#E6B83A" stroke-width="2.5"/>
+                <circle cx="50" cy="46" r="27" fill="#1e3a8a" stroke="#E6B83A" stroke-width="1.5"/>
+                <path d="M50 25 L60 46 L50 67 L40 46 Z" fill="#E6B83A"/>
+                <circle cx="50" cy="46" r="6.5" fill="#c81e1e"/>
+                <text x="50" y="85" text-anchor="middle" font-size="8.5" font-weight="bold" letter-spacing="0.5" fill="#E6B83A">ICAR-IARI</text>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amberCreams"></span>
+              About
+            </h3>
+          </div>
+          <p class="text-sm text-gray-200/90 leading-relaxed mb-4">
+            Consortium for Research on Agroecosystem Monitoring and Modeling from Space (CREAMS) at ICAR-IARI leverages satellite remote sensing, field validation, and agro-modeling across India.
+          </p>
+          <ul class="space-y-2 text-sm text-gray-200/95">
+            <li><a href="#mission" class="hover:text-amberCreams transition">Our Mission</a></li>
+            <li><a href="#experience" class="hover:text-amberCreams transition">Field Experiments &amp; Validation</a></li>
+            <li><a href="javascript:void(0)" onclick="openInfoModal('People', 'Meet our team of scientists, researchers, and engineers at ICAR-IARI, New Delhi.')" class="hover:text-amberCreams transition">Research Team &amp; People</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Resources -->
+        <div>
+          <h3 class="text-base font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amberCreams"></span>
+            Resources
+          </h3>
+          <ul class="space-y-2.5 text-sm font-medium tracking-wide text-gray-200/95">
+            <li><a href="#satellite-products" class="hover:text-amberCreams transition">SATELLITE PRODUCTS</a></li>
+            <li><a href="#burnt-area" class="hover:text-amberCreams transition">BURNT AREA ANALYTICS</a></li>
+            <li><a href="javascript:void(0)" onclick="openInfoModal('Publications', 'Browse peer-reviewed research papers, technical bulletins, and annual reports from the Division of Agricultural Physics.')" class="hover:text-amberCreams transition">PUBLICATIONS</a></li>
+            <li><a href="javascript:void(0)" onclick="openInfoModal('Disclaimer', 'All satellite datasets and analytics are provided for research, agricultural monitoring, and policy support by ICAR-IARI.')" class="hover:text-amberCreams transition">DISCLAIMER</a></li>
+            <li><a href="javascript:void(0)" onclick="openInfoModal('Privacy Policy', 'CREAMS portal respects user privacy and does not collect personally identifiable information without consent.')" class="hover:text-amberCreams transition">PRIVACY POLICY</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Contact -->
+        <div>
+          <h3 class="text-base font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amberCreams"></span>
+            Contact
+          </h3>
+          <div class="space-y-3 text-sm text-gray-200/90 leading-relaxed">
+            <div>
+              <div class="font-semibold text-white">Satellite Ground Station Lab</div>
+              <div>Division of Agricultural Physics, ICAR-IARI,<br />New Delhi - 110012, India</div>
+            </div>
+            <div class="pt-1 space-y-1.5 text-xs sm:text-sm">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-amberCreams shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <a href="mailto:creams.iari@icar.gov.in" class="hover:text-amberCreams transition">creams.iari@icar.gov.in</a>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-amberCreams shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                <span>+91-11-2584-1178</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 4: Social Media Links + Visitor Counter -->
+        <div>
+          <h3 class="text-base font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amberCreams"></span>
+            Social Media Links
+          </h3>
+          <p class="text-sm text-gray-200/90 leading-relaxed mb-4">
+            Follow CREAMS and ICAR-IARI updates, satellite bulletins, and outreach initiatives.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 mb-5">
+            <!-- X / Twitter -->
+            <a href="javascript:void(0)" onclick="openInfoModal('CREAMS on X (Twitter)', 'Follow @ICAR_IARI and CREAMS updates for satellite crop advisories and stubble burning analytics.')" aria-label="X (Twitter)" class="w-10 h-10 rounded-xl bg-black/25 hover:bg-[#E6B83A] text-white hover:text-[#111827] flex items-center justify-center transition shadow-sm">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <!-- YouTube -->
+            <a href="javascript:void(0)" onclick="openInfoModal('CREAMS on YouTube', 'Watch workshops, remote sensing tutorials, and ICAR-IARI agro-advisory briefings.')" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-black/25 hover:bg-[#E6B83A] text-white hover:text-[#111827] flex items-center justify-center transition shadow-sm">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="javascript:void(0)" onclick="openInfoModal('CREAMS on LinkedIn', 'Connect with researchers and agricultural physicists collaborating on CREAMS at ICAR-IARI.')" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-black/25 hover:bg-[#E6B83A] text-white hover:text-[#111827] flex items-center justify-center transition shadow-sm">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <!-- Facebook -->
+            <a href="javascript:void(0)" onclick="openInfoModal('CREAMS on Facebook', 'Stay tuned for ICAR-IARI field validation milestones, workshops, and farmer outreach programs.')" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-black/25 hover:bg-[#E6B83A] text-white hover:text-[#111827] flex items-center justify-center transition shadow-sm">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+            </a>
+          </div>
+
+          <div class="pt-3">
+            <div class="text-[11px] uppercase tracking-[0.16em] text-amberCreams font-semibold mb-1.5">Total Visits</div>
+            <div class="digital-counter text-white text-base sm:text-lg font-bold px-4 py-1.5 rounded-lg inline-block">
+              044046
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-10 bg-[#0f2b1a] py-3.5 px-4 text-center text-xs text-gray-300 border-t border-white/10">
+      &copy; 2026 CREAMS, Division of Agricultural Physics, ICAR - Indian Agricultural Research Institute, New Delhi. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- Custom Info Modal -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 transform transition-all">
+      <div class="flex items-start justify-between gap-4 mb-3">
+        <h3 id="modal-title" class="text-lg font-bold text-[#144B27]">Information</h3>
+        <button id="close-modal" class="text-gray-400 hover:text-gray-700 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p id="modal-body" class="text-sm text-gray-600 leading-relaxed mb-5"></p>
+      <div class="flex justify-end">
+        <button id="modal-ok-btn" class="bg-[#144B27] hover:bg-[#1a6333] text-white text-xs font-semibold px-5 py-2.5 rounded-lg transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  
+  <script src="js/main.js"></script>
+
+</body>
+</html>

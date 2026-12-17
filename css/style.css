@@ -1,0 +1,180 @@
+/* Custom Typography & Base Styles */
+body {
+  font-family: 'Inter', sans-serif;
+  color: #1f2937;
+  overflow-x: hidden;
+}
+
+/* Fixed Top Wrapper (Announcement Bar + Navigation Menu) */
+.fixed-top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 45;
+  transition: box-shadow 0.3s ease;
+}
+.fixed-top-bar.scrolled {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+}
+
+/* Glassmorphism Navbar */
+.glass-nav {
+  background: rgba(25, 55, 65, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+/* Stronger contrast when scrolled over light sections */
+.fixed-top-bar.scrolled .glass-nav {
+  background: rgba(22, 48, 29, 0.94);
+  border-bottom: 1px solid rgba(230, 184, 58, 0.28);
+}
+
+/* Hero Content Card */
+.hero-card {
+  background: rgba(22, 48, 29, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(230, 184, 58, 0.22);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* Drop cap for Our Mission */
+.mission-dropcap::first-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.6rem;
+  font-weight: 700;
+  float: left;
+  line-height: 0.82;
+  padding-right: 0.55rem;
+  padding-top: 0.15rem;
+  color: #144B27;
+}
+
+/* Dropdown Menu */
+.nav-dropdown-wrapper:hover .nav-dropdown,
+.nav-dropdown-wrapper.open .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.nav-dropdown {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all 0.2s ease;
+}
+
+/* News Ticker Animation */
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 32s linear infinite;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Partner Logo Marquee Slider */
+@keyframes partnerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.partner-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: partnerScroll 28s linear infinite;
+}
+.partner-marquee-container:hover .partner-marquee-track {
+  animation-play-state: paused;
+}
+.partner-card {
+  height: 90px;
+  min-width: 210px;
+  filter: grayscale(100%);
+  opacity: 0.82;
+  transition: all 0.3s ease;
+}
+.partner-card:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: translateY(-4px);
+  border-color: #098011;
+  box-shadow: 0 12px 24px rgba(20, 75, 39, 0.12);
+}
+
+/* Hide scrollbar for manual partner scroll viewport */
+#partner-viewport::-webkit-scrollbar {
+  display: none;
+}
+#partner-viewport {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Accordion Transition */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+.accordion-item.active .accordion-content {
+  max-height: 360px;
+  opacity: 1;
+}
+.accordion-item.active .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+/* Hero Slide Fade */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease-in-out;
+  pointer-events: none;
+}
+.hero-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Satellite Orbital Animation */
+@keyframes floatSat {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(6px, -6px) rotate(3deg); }
+}
+.sat-float {
+  animation: floatSat 6s ease-in-out infinite;
+}
+
+/* Vertical Feedback Tab */
+.feedback-tab {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Digital Visitor Counter */
+.digital-counter {
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.22em;
+  background: #0d2616;
+  border: 1px solid rgba(230, 184, 58, 0.35);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 1024px) {
+  .lg\:pl-28 {
+    padding-left: 11rem;
+  }
+}

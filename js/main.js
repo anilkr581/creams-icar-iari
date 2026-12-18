@@ -76,6 +76,20 @@ mobileMenuBtn.addEventListener('click', () => {
   mobileMenu.classList.toggle('hidden');
 });
 
+// Close mobile menu when a link is clicked (better UX on phones)
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.add('hidden');
+  });
+});
+
+// Close mobile menu on resize to desktop
+window.addEventListener('resize', () => {
+  if (window.innerWidth >= 1280) {
+    mobileMenu.classList.add('hidden');
+  }
+}, { passive: true });
+
 // --- 3. Accordion Logic ---
 const accordionItems = document.querySelectorAll('.accordion-item');
 accordionItems.forEach(item => {
@@ -99,11 +113,14 @@ function openInfoModal(title, message) {
   modalBody.textContent = message;
   infoModal.classList.remove('hidden');
   infoModal.classList.add('flex');
+  // Prevent body scroll when modal open
+  document.body.style.overflow = 'hidden';
 }
 
 function closeInfoModal() {
   infoModal.classList.add('hidden');
   infoModal.classList.remove('flex');
+  document.body.style.overflow = '';
 }
 
 document.getElementById('close-modal').addEventListener('click', closeInfoModal);
@@ -117,12 +134,19 @@ const partnerViewport = document.getElementById('partner-viewport');
 const partnerPrev = document.getElementById('partner-prev');
 const partnerNext = document.getElementById('partner-next');
 
+function partnerScrollAmount() {
+  // Responsive scroll step based on viewport
+  if (window.innerWidth < 480) return 180;
+  if (window.innerWidth < 768) return 210;
+  return 240;
+}
+
 if (partnerViewport && partnerPrev && partnerNext) {
   partnerPrev.addEventListener('click', () => {
-    partnerViewport.scrollBy({ left: -240, behavior: 'smooth' });
+    partnerViewport.scrollBy({ left: -partnerScrollAmount(), behavior: 'smooth' });
   });
   partnerNext.addEventListener('click', () => {
-    partnerViewport.scrollBy({ left: 240, behavior: 'smooth' });
+    partnerViewport.scrollBy({ left: partnerScrollAmount(), behavior: 'smooth' });
   });
 }
 
@@ -154,6 +178,30 @@ if (partnerViewport && partnerPrev && partnerNext) {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       iconGroup.classList.remove('popover-open');
+      closeInfoModal();
     }
   });
+})();
+
+
+(() => {
+  const header = document.querySelector('header, .site-header');
+  const heroCard = document.querySelector('.hero-card, .hero-overlay, .hero-content-card');
+  const scrollThreshold = 80;
+
+  function updateScrollState() {
+    const scrolled = window.scrollY > scrollThreshold;
+
+    if (header) {
+      header.classList.toggle('is-scrolled', scrolled);
+    }
+    document.body.classList.toggle('is-scrolled', scrolled);
+
+    if (heroCard && window.scrollY > 24) {
+      heroCard.classList.add('is-revealed');
+    }
+  }
+
+  window.addEventListener('scroll', updateScrollState, { passive: true });
+  updateScrollState();
 })();

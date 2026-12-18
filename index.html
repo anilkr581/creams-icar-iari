@@ -8,7 +8,7 @@
   <!-- Google Fonts: Inter (Sans) & Playfair Display / Lora (Serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Noto+Sans+Devanagari:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -46,7 +46,7 @@
   <!-- FIXED TOP BAR: 1. TOP ANNOUNCEMENT BAR + 2. NAVIGATION MENU -->
   <div id="fixed-top-bar" class="fixed-top-bar">
     <!-- 1. TOP ANNOUNCEMENT BAR -->
-    <div id="top-announcement" class="w-full bg-[#E6B83A] text-[#111827] text-center py-2 px-4 text-xs sm:text-sm font-medium tracking-wide border-b border-black/10 relative z-50">
+    <div id="top-announcement" class="w-full bg-[#E6B83A] text-[#111827] text-center py-1.5 sm:py-2 px-3 sm:px-4 text-[11px] sm:text-sm font-medium tracking-wide border-b border-black/10 relative z-50 leading-snug">
       Consortium for Research on Agroecosystem Monitoring and Modeling from Space &nbsp;|&nbsp; ICAR - Indian Agricultural Research Institute, New Delhi
     </div>
 
@@ -55,7 +55,7 @@
       <nav id="glass-navbar" class="glass-nav w-full px-4 sm:px-8 lg:px-12 py-3 flex items-center justify-between gap-4">
 
         <!-- Left: CREAMS Logo from Uploaded Image & Text -->
-        <a href="#home" class="flex items-center gap-3 shrink-0 group">
+        <a href="#home" class="flex items-center gap-2 sm:gap-3 shrink-0 group min-w-0">
           <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full p-0.5 shadow-lg ring-2 ring-[#E6B83A] bg-white/95 flex items-center justify-center overflow-hidden transition-transform duration-300 ease-in-out group-hover:scale-150">
             <img
               src="images/creams-logo.png"
@@ -63,7 +63,7 @@
               class="w-full h-full object-cover rounded-full"
             />
           </div>
-          <div class="leading-tight">
+          <div class="leading-tight min-w-0">
             <div class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
               CR<span class="text-amberCreams">EAMS</span>
             </div>
@@ -89,11 +89,11 @@
               <a href="#footer" class="block px-4 py-2 hover:bg-white/10 hover:text-amberCreams">People &amp; Lab</a>
             </div>
           </li>
-          <li>
+          <!--<li>
             <a href="javascript:void(0)" onclick="openInfoModal('CREAMS Geoportal', 'Launching the interactive ICAR-IARI Geoportal for real-time satellite imagery, crop acreage, and agro-advisory maps across India.')" class="flex items-center gap-1 hover:text-amberCreams transition">
               Geoportal <span class="text-[11px] opacity-80">↗</span>
             </a>
-          </li>
+          </li>-->
           <li class="relative nav-dropdown-wrapper">
             <button type="button" class="flex items-center gap-1 hover:text-amberCreams transition py-2">
               Satellite Products
@@ -134,9 +134,9 @@
           <button onclick="openInfoModal('Explore Geoportal', 'Access high-resolution agro-ecological layers, NDVI time-series, and district-level crop advisories.')" class="bg-[#E6B83A] hover:bg-[#f0c54d] text-[#111827] font-bold text-xs px-4 py-2.5 rounded-lg shadow transition flex items-center gap-1.5 tracking-wide">
             EXPLORE GEOPORTAL <span>↗</span>
           </button>
-          <button onclick="openInfoModal('Dashboard & Analytics', 'Open the real-time CREAMS analytics dashboard for Punjab, Haryana, and Uttar Pradesh crop monitoring.')" class="bg-[#098011] hover:bg-[#0b9c15] text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow transition tracking-wide">
+          <!--<button onclick="openInfoModal('Dashboard & Analytics', 'Open the real-time CREAMS analytics dashboard for Punjab, Haryana, and Uttar Pradesh crop monitoring.')" class="bg-[#098011] hover:bg-[#0b9c15] text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow transition tracking-wide">
             Dashboard &amp; Analytics
-          </button>
+          </button>-->
         </div>
 
         <!-- Mobile Menu Toggle -->
@@ -148,7 +148,7 @@
       </nav>
 
       <!-- Mobile Dropdown Menu (100% Width) -->
-      <div id="mobile-menu" class="hidden xl:hidden w-full bg-[#16301D]/95 backdrop-blur-md border-b border-white/15 p-4 text-white space-y-2 shadow-2xl">
+      <div id="mobile-menu" class="hidden xl:hidden w-full bg-[#16301D]/95 backdrop-blur-md border-b border-white/15 p-3 sm:p-4 text-white space-y-1.5 shadow-2xl max-h-[70vh] overflow-y-auto">
         <a href="#home" class="block px-3 py-2 rounded-lg bg-white/10 text-amberCreams font-medium">Home</a>
         <a href="#mission" class="block px-3 py-2 rounded-lg hover:bg-white/10">About Us / Our Mission</a>
         <a href="#experience" class="block px-3 py-2 rounded-lg hover:bg-white/10">An Experience</a>
@@ -165,7 +165,7 @@
   </div>
 
   <!-- 3. HERO SECTION WITH INTERACTIVE SLIDER -->
-  <section id="home" class="relative w-full min-h-[710px] lg:min-h-[760px] flex flex-col justify-between overflow-hidden bg-[#1a3321]">
+  <section id="home" class="relative w-full min-h-[560px] sm:min-h-[640px] md:min-h-[700px] lg:min-h-[760px] flex flex-col justify-between overflow-hidden bg-[#1a3321]">
 
     <!-- Background Slides -->
     <div id="hero-slides-container" class="absolute inset-0 z-0">
@@ -228,12 +228,12 @@
     </svg>
 
     <!-- HERO CONTENT CARD & SLIDER ARROWS -->
-    <div class="relative z-20 w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-14 my-auto pt-28 sm:pt-32 pb-12 flex items-center">
-      <div class="hero-card max-w-[560px] rounded-2xl p-7 sm:p-9 lg:p-10 text-white">
+    <div class="relative z-20 w-full max-w-[1380px] mx-auto px-3 sm:px-8 lg:px-14 my-auto pt-24 sm:pt-32 pb-8 sm:pb-12 flex items-center">
+      <div class="hero-card w-full max-w-[560px] rounded-2xl p-5 sm:p-9 lg:p-10 text-white">
         <div id="hero-eyebrow" class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-amberCreams mb-3">
           ICAR-IARI &bull; EARTH OBSERVATION &amp; AGRO-MODELING
         </div>
-        <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.16] tracking-tight mb-4">
+        <h1 id="hero-title" class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.16] tracking-tight mb-3 sm:mb-4">
           From Pixels to Harvest:<br />
           <span class="text-amberCreams">Revolutionizing Agriculture</span><br />
           through <span class="text-amberCreams">Remote Sensing</span>
@@ -350,7 +350,7 @@
 
         <!-- Right: Cream/Off-White Card -->
         <div class="lg:col-span-6 relative z-20 lg:-ml-14">
-          <div class="bg-[#F9F7F2] rounded-3xl p-8 sm:p-10 lg:pl-[11rem] lg:pr-14 lg:py-12 shadow-[0_18px_45px_rgba(20,50,30,0.08)] border border-white">
+          <div class="bg-[#F9F7F2] rounded-3xl p-6 sm:p-10 lg:pl-[11rem] lg:pr-14 lg:py-12 shadow-[0_18px_45px_rgba(20,50,30,0.08)] border border-white">
             <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#5D1B24] mb-1.5">
               An Experience
             </h2>
@@ -452,7 +452,7 @@
             <div class="w-8 h-8 rounded-full bg-[#e6f4ea] flex items-center justify-center text-[#098011]">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
             </div>
-            <div class="leading-tight">
+            <div class="leading-tight min-w-0">
               <div class="text-xs font-bold">Crop Health</div>
               <div class="text-[11px] text-gray-500 font-medium">Data</div>
             </div>
@@ -505,8 +505,8 @@
         <div class="lg:col-span-7 space-y-4">
 
           <!-- Accordion 1 -->
-          <div class="accordion-item active rounded-xl overflow-hidden shadow-sm border border-[#1A8FE3]/20">
-            <button type="button" class="accordion-trigger w-full bg-[#1A8FE3] hover:bg-[#1681cf] text-white px-5 py-4 flex items-center justify-between gap-4 text-left transition">
+          <div class="accordion-item active rounded-xl overflow-hidden shadow-sm border border-[#184228]/20">
+            <button type="button" class="accordion-trigger w-full bg-[#184228] hover:bg-[#F0C650] text-white px-5 py-4 flex items-center justify-between gap-4 text-left transition">
               <div class="flex items-center gap-3.5">
                 <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -526,8 +526,8 @@
           </div>
 
           <!-- Accordion 2 -->
-          <div class="accordion-item rounded-xl overflow-hidden shadow-sm border border-[#1A8FE3]/20">
-            <button type="button" class="accordion-trigger w-full bg-[#1A8FE3] hover:bg-[#1681cf] text-white px-5 py-4 flex items-center justify-between gap-4 text-left transition">
+          <div class="accordion-item rounded-xl overflow-hidden shadow-sm border border-[#184228]/20">
+            <button type="button" class="accordion-trigger w-full bg-[#184228] hover:bg-[#F0C650] text-white px-5 py-4 flex items-center justify-between gap-4 text-left transition">
               <div class="flex items-center gap-3.5">
                 <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
@@ -547,8 +547,8 @@
           </div>
 
           <!-- Accordion 3 -->
-          <div class="accordion-item rounded-xl overflow-hidden shadow-sm border border-[#1A8FE3]/20">
-            <button type="button" class="accordion-trigger w-full bg-[#1A8FE3] hover:bg-[#1681cf] text-white px-5 py-4 flex items-center justify-between gap-4 text-left transition">
+          <div class="accordion-item rounded-xl overflow-hidden shadow-sm border border-[#184228]/20">
+            <button type="button" class="accordion-trigger w-full bg-[#184228] hover:bg-[#F0C650] text-white px-5 py-4 flex items-center justify-between gap-4 text-left transition">
               <div class="flex items-center gap-3.5">
                 <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
@@ -584,7 +584,7 @@
 
     <!-- Subtle Floating Vertical Feedback Tab -->
     <button onclick="openInfoModal('Share Your Feedback', 'Thank you for visiting CREAMS (ICAR-IARI). Please share your suggestions regarding our satellite datasets, Geoportal, or agro-advisory services.')" class="feedback-tab hidden sm:flex fixed right-0 top-1/2 -translate-y-1/2 z-40 bg-white/95 hover:bg-[#144B27] hover:text-white text-gray-700 border border-gray-300 shadow-lg px-2 py-4 rounded-l-lg text-xs font-semibold tracking-wider transition">
-      Feedback
+      Contact Us
     </button>
   </section>
 
@@ -616,7 +616,7 @@
             <!-- SET 1 -->
             <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('ICAR-IARI', 'Indian Agricultural Research Institute (Pusa Institute), New Delhi — the premier national institute for agricultural research, education, and extension.')">
               <img src="images/iari.webp" alt="IARI Logo" class="w-12 h-12 object-contain shrink-0" />
-              <div class="leading-tight">
+              <div class="leading-tight min-w-0">
                 <div class="text-sm font-extrabold text-[#1e3a8a]">ICAR-IARI</div>
                 <div class="text-[10px] font-medium text-gray-500">New Delhi</div>
               </div>
@@ -640,7 +640,7 @@
                 <path d="M28 14 C33 17,36 22,34 27 C37 29,42 28,44 33 C47 38,40 43,37 47 C34 52,32 54,30 56 C27 50,23 43,19 37 C17 32,14 28,17 24 C20 21,24 20,27 17Z" fill="#5D1B24"/>
                 <circle cx="32" cy="34" r="5" fill="#FFC627"/>
               </svg>
-              <div class="leading-tight">
+              <div class="leading-tight min-w-0">
                 <div class="text-sm font-extrabold text-[#144B27]">CREAMS</div>
                 <div class="text-[10px] font-medium text-gray-500">ICAR-IARI</div>
               </div>
@@ -652,7 +652,7 @@
                 <path d="M16 40 L32 22 L48 40" stroke="#f97316" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
                 <circle cx="32" cy="22" r="4" fill="#FFC627"/>
               </svg>
-              <div class="leading-tight">
+              <div class="leading-tight min-w-0">
                 <div class="text-sm font-extrabold text-[#0f4c81]">ISRO / NRSC</div>
                 <div class="text-[10px] font-medium text-gray-500">Earth Observation</div>
               </div>
@@ -664,7 +664,7 @@
                 <rect x="24" y="18" width="16" height="28" rx="3" fill="#b45309"/>
                 <circle cx="32" cy="28" r="5" fill="#fef3c7"/>
               </svg>
-              <div class="leading-tight">
+              <div class="leading-tight min-w-0">
                 <div class="text-[11px] font-bold text-[#1f2937]">MoA &amp; FW</div>
                 <div class="text-[9.5px] font-medium text-gray-500">Govt. of India</div>
               </div>
@@ -673,7 +673,7 @@
             <!-- SET 2 (Duplicate for seamless infinite marquee) -->
             <div class="partner-card bg-white border border-gray-200 rounded-xl px-5 flex items-center justify-center gap-3 shrink-0 cursor-pointer" onclick="openInfoModal('ICAR-IARI', 'Indian Agricultural Research Institute (Pusa Institute), New Delhi — the premier national institute for agricultural research, education, and extension.')">
               <img src="images/iari.webp" alt="IARI Logo" class="w-12 h-12 object-contain shrink-0" />
-              <div class="leading-tight">
+              <div class="leading-tight min-w-0">
                 <div class="text-sm font-extrabold text-[#1e3a8a]">ICAR-IARI</div>
                 <div class="text-[10px] font-medium text-gray-500">New Delhi</div>
               </div>
@@ -697,7 +697,7 @@
                 <path d="M28 14 C33 17,36 22,34 27 C37 29,42 28,44 33 C47 38,40 43,37 47 C34 52,32 54,30 56 C27 50,23 43,19 37 C17 32,14 28,17 24 C20 21,24 20,27 17Z" fill="#5D1B24"/>
                 <circle cx="32" cy="34" r="5" fill="#FFC627"/>
               </svg>
-              <div class="leading-tight">
+              <div class="leading-tight min-w-0">
                 <div class="text-sm font-extrabold text-[#144B27]">CREAMS</div>
                 <div class="text-[10px] font-medium text-gray-500">ICAR-IARI</div>
               </div>
@@ -709,7 +709,7 @@
                 <path d="M16 40 L32 22 L48 40" stroke="#f97316" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
                 <circle cx="32" cy="22" r="4" fill="#FFC627"/>
               </svg>
-              <div class="leading-tight">
+              <div class="leading-tight min-w-0">
                 <div class="text-sm font-extrabold text-[#0f4c81]">ISRO / NRSC</div>
                 <div class="text-[10px] font-medium text-gray-500">Earth Observation</div>
               </div>
@@ -721,7 +721,7 @@
                 <rect x="24" y="18" width="16" height="28" rx="3" fill="#b45309"/>
                 <circle cx="32" cy="28" r="5" fill="#fef3c7"/>
               </svg>
-              <div class="leading-tight">
+              <div class="leading-tight min-w-0">
                 <div class="text-[11px] font-bold text-[#1f2937]">MoA &amp; FW</div>
                 <div class="text-[9.5px] font-medium text-gray-500">Govt. of India</div>
               </div>
@@ -774,8 +774,8 @@
             Resources
           </h3>
           <ul class="space-y-2.5 text-sm font-medium text-gray-200/95">
-            <li><a href="#satellite-products" class="hover:text-amberCreams transition">Satellite products</a></li>
-            <li><a href="#burnt-area" class="hover:text-amberCreams transition">Burnt area analytics</a></li>
+            <li><a href="#satellite-products" class="hover:text-amberCreams transition">Satellite Products</a></li>
+            <li><a href="#burnt-area" class="hover:text-amberCreams transition">Burnt Area Analytics</a></li>
             <li><a href="javascript:void(0)" onclick="openInfoModal('Publications', 'Browse peer-reviewed research papers, technical bulletins, and annual reports from the Division of Agricultural Physics.')" class="hover:text-amberCreams transition">Publications</a></li>
             <li><a href="javascript:void(0)" onclick="openInfoModal('Disclaimer', 'All satellite datasets and analytics are provided for research, agricultural monitoring, and policy support by ICAR-IARI.')" class="hover:text-amberCreams transition">Disclaimer</a></li>
             <li><a href="javascript:void(0)" onclick="openInfoModal('Privacy Policy', 'CREAMS portal respects user privacy and does not collect personally identifiable information without consent.')" class="hover:text-amberCreams transition">Privacy policy</a></li>
@@ -867,7 +867,6 @@
 
   <!-- INTERACTIVE JAVASCRIPT -->
   <script src="js/main.js"></script>
-  <script src="js/security.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,44 @@
+
+# ==========================================
+# ICAR-IARI WEBSITE SECURITY
+# ==========================================
+
+Options -Indexes
+
+RewriteEngine On
+
+# Block known website downloaders
+RewriteCond %{HTTP_USER_AGENT} (HTTrack|WebCopier|WebZIP|Teleport|Offline.Explorer|SiteSucker) [NC]
+RewriteRule ^ - [F,L]
+
+# Protect hidden files
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Protect sensitive files
+<FilesMatch "(?i)(\.env|\.ini|\.log|\.sql|\.bak|\.backup|\.old|\.orig|\.swp|\.dist)$">
+    Require all denied
+</FilesMatch>
+
+# Block Git and SVN directories
+RewriteRule (^|/)\.git(/|$) - [F,L,NC]
+RewriteRule (^|/)\.svn(/|$) - [F,L,NC]
+
+# Block development and dependency files
+RewriteRule (^|/)(composer\.(json|lock)|package(-lock)?\.json|yarn\.lock)$ - [F,L,NC]
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Cache-Control "no-store"
+</IfModule>
+
+# Hide Apache server signature
+ServerSignature Off
+
+# ==========================================
+# END
+# ==========================================

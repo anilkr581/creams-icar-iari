@@ -1,36 +1,56 @@
+
 (function () {
     "use strict";
 
-    // 1. Disable right-click menu
-    document.addEventListener("contextmenu", function (event) {
-        event.preventDefault();
-    });
+    // 1. Disable right-click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return false;
+    }, true);
 
-    // 2. Block common source and developer shortcuts
-    document.addEventListener("keydown", function (event) {
-        const key = event.key.toLowerCase();
+    // 2. Block common keyboard shortcuts
+    document.addEventListener("keydown", function (e) {
+
+        const key = e.key.toLowerCase();
 
         const blocked =
+            // F12
             key === "f12" ||
-            (event.ctrlKey && key === "u") ||
-            (event.ctrlKey && key === "s") ||
-            (event.ctrlKey && event.shiftKey &&
-                ["i", "j", "c"].includes(key)) ||
-            (event.metaKey && event.altKey &&
+
+            // Ctrl + U / S / P
+            (e.ctrlKey && ["u", "s", "p"].includes(key)) ||
+
+            // Ctrl + Shift + I / J / C / K
+            (e.ctrlKey && e.shiftKey &&
+                ["i", "j", "c", "k"].includes(key)) ||
+
+            // Mac Command + Option + I / J / C
+            (e.metaKey && e.altKey &&
                 ["i", "j", "c"].includes(key));
 
         if (blocked) {
-            event.preventDefault();
-            event.stopImmediatePropagation();
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return false;
+        }
+
+    }, true);
+
+    // 3. Prevent image dragging
+    document.addEventListener("dragstart", function (e) {
+        if (e.target.closest("img")) {
+            e.preventDefault();
             return false;
         }
     }, true);
 
-    // 3. Discourage image dragging
-    document.addEventListener("dragstart", function (event) {
-        if (event.target.tagName === "IMG") {
-            event.preventDefault();
+    // 4. Prevent image selection
+    document.addEventListener("selectstart", function (e) {
+        if (e.target.closest("img")) {
+            e.preventDefault();
+            return false;
         }
-    });
+    }, true);
 
 })();
